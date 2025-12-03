@@ -1,0 +1,175 @@
+<!doctype html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Aşk & Bilim Cümleleri — Hamza</title>
+  <style>
+    body {
+      font-family: Inter, system-ui, Arial;
+      height: 100vh;
+      margin: 0;
+      background: linear-gradient(180deg, #031021 0%, #071426 100%);
+      color: #e6eef8;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .card {
+      width: 90%;
+      max-width: 900px;
+      padding: 30px;
+      border-radius: 14px;
+      background: rgba(255,255,255,0.04);
+      box-shadow: 0 10px 30px rgba(0,0,0,0.4);
+      text-align: center;
+    }
+    .phrase {
+      font-size: 28px;
+      line-height: 1.5;
+      margin-bottom: 15px;
+    }
+    .author {
+      font-size: 20px;
+      color: #ffd580;
+      margin-bottom: 25px;
+      font-style: italic;
+    }
+    button {
+      appearance: none;
+      border: 0;
+      padding: 12px 20px;
+      border-radius: 10px;
+      font-size: 18px;
+      cursor: pointer;
+      background: #ef476f;
+      color: white;
+      transition: background 0.3s;
+    }
+    button:hover {
+      background: #ff5e82;
+    }
+    small {
+      color: #9fb0c8;
+      display: block;
+      text-align: right;
+      margin-top: 18px;
+      font-size: 14px;
+    }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <div id="display" class="phrase">Hazır — butona basın.</div>
+    <div id="author" class="author"></div>
+    <button id="newBtn">Yeni Kelime (Rastgele)</button>
+    <small>Yapımcı: Hamza</small>
+  </div>
+
+  <script>
+    
+    const quotes = [{ text: 'Mutluluk küçük anların büyüklüğündedir.', author: 'Albert Einstein' },
+      { text: 'Aşk, iki ruhun sessiz anlaşmasıdır.', author: 'Platon' },
+      { text: 'Bilim, merakın somut halidir.', author: 'Carl Sagan' },
+      { text: 'Gerçek aşk, zamanla değil, kalple ölçülür.', author: 'Leo Tolstoy' },
+      { text: 'Evrende her şey birbiriyle bağlantılıdır.', author: 'Isaac Newton' },
+      { text: 'Aşk, insan ruhunun en derin keşfidir.', author: 'Rumi' },
+      { text: 'Bilim, bilinmeyeni bilinir kılar.', author: 'Marie Curie' },
+      { text: 'Aşk, hayatın anlamını verir.', author: 'Victor Hugo' },
+      { text: 'Bilim, insanlığın en büyük macerasıdır.', author: 'Stephen Hawking' },
+      { text: 'Aşk, kalbin en saf halidir.', author: 'Jane Austen' },
+      { text: 'Bilim, hayal gücünün gerçeğe dönüşmesidir.', author: 'Nikola Tesla' },
+      { text: 'Aşk, zamanın ötesinde bir bağdır.', author: 'Emily Brontë' },
+      { text: 'Bilim, evrenin dilidir.', author: 'Galileo Galilei' },
+      { text: 'Aşk, ruhun melodisidir.', author: 'William Shakespeare' },
+      { text: 'Bilim, insanlığın ışığıdır.', author: 'Carl Linnaeus' },
+      { text: 'Aşk, hayatın en güzel yanıdır.', author: 'Charles Dickens' },
+      { text: 'Bilim, merakın sonsuz yolculuğudur.', author: 'Richard Feynman' },
+      { text: 'Aşk, kalbin en derin sırrıdır.', author: 'Khalil Gibran' },
+      { text: 'Bilim, insanın kendini keşfetmesidir.', author: 'Socrates' },
+      { text: 'Aşk, ruhun en saf halidir.', author: 'Dante Alighieri' },
+            { text: 'Mutluluk küçük anların büyüklüğündedir.', author: 'Albert Einstein' },
+      { text: 'Kazanma isteği ve başarıya ulaşma arzusu birleşirse kişisel mükemmelliğin kapısını açar.', author: 'Konfüçyüs' },
+      { text: 'Hiçbir şeyden vazgeçme, çünkü sadece kaybedenler vazgeçer.', author: 'Abraham Lincoln' },
+      { text: 'Başarıya çıkan asansör bozuk. Bekleyerek zaman kaybetmeyin, adım adım merdivenleri çıkmaya başlayın.', author: 'Joe Girard' },
+      { text: 'Fırsatlar durup dururken karşınıza çıkmaz, onları siz yaratırsınız.', author: 'Chris Grosser' },
+      { text: 'Şansa çok inanırım ve ne kadar çok çalıştıysam ona o kadar çok sahip oldum..', author: 'Thomas Jefferson' },
+      { text: 'Bir şeye başlayıp başarısız olmaktan daha kötü tek şey hiçbir şeye başlamamaktır.', author: 'Seth Godin' },
+      { text: 'Hayat her ne kadar zor görünse de, yapabileceğimiz ve başarabileceğimiz bir şey mutlaka vardır.', author: 'Stephen Hawking' },
+      { text: 'Bir şeyi başarmak ne kadar zorsa, zaferin tadı o kadar güzeldir.', author: 'Pele' },
+      { text: 'Ne zaman başarılı bir iş görseniz, birisi bir zamanlar mutlaka cesur bir karar almıştır.', author: 'Peter Ducker' },
+      { text: 'Sessizce sıkı çalışın, bırakın başarı sesiniz olsun.', author: 'Frank Ocean' },
+      { text: 'Eğer her şey kontrol altında gibi görünüyorsa, yeterince hızlı gitmiyorsunuzdur.', author: 'Mario Andretti' },
+      { text: 'Sadece başarılı bir insan olmaya değil, değerli bir insan olmaya çalışın.', author: 'Albert Einstein' },
+      { text: 'Başarı son değildir, başarısızlık ise ölümcül değildir: Önemli olan ilerlemeye cesaret etmektir..', author: 'Winston S. Churchill' },
+      { text: 'Başarı, küçük çabaların her gün tekrarlanmasıyla gelir.', author: 'Robert Collier' },
+      { text: 'İmkansız, sadece cesaretini yeterince toplayamayanlar için bir kelimedir..', author: 'Muhammed Ali' },
+      { text: 'Bugün ter dökmeyen, yarın zaferi kutlayamaz.', author: 'Anatole France' },
+      { text: 'Başarı, en yükseğe sıçrayabilen değil; yere her düştüğünde kalkabilendir.', author: 'Nelson Mandela' },
+      { text: 'Yapabileceğine inanırsan, yol zaten açılır.', author: 'David Schwartz' },
+      { text: 'Başarı, hazır olanlara değil; harekete geçenlere gelir.', author: 'Tony Robbins' },
+      { text: 'Sınırlar, genellikle sadece bizim zihnimizdedir.', author: 'Arnold Schwarzenegger' },
+      { text: 'Her büyük başarı, bir hayalle başlar. O hayale sarıl..', author: 'Eleanor Roosevelt' },
+      { text: 'Zor zamanlar asla kalıcı değildir ama zorluklara direnen insanlar kalıcıdır..', author: 'Robert H. Schuller' },
+      { text: 'Hayatımı sadece ben değiştirebilirim. Kimse benim için bunu yapmaz.', author: 'Carol Burnett' },
+      { text: 'Hiç kimse geriye gidip yeni bir başlangıç yapamaz ama bugün yeni bir son yapıp yeniden başlayabilir.', author: 'Frank M. Robinson' },
+      { text: 'Aşk, insan ruhunun en derin keşfidir.', author: 'Rumi' },
+      { text: 'Bilim, bilinmeyeni bilinir kılar.', author: 'Marie Curie' },
+      { text: 'Aşk, hayatın anlamını verir.', author: 'Victor Hugo' },
+      { text: 'Bilim, insanlığın en büyük macerasıdır.', author: 'Stephen Hawking' },
+      { text: 'Aşk, kalbin en saf halidir.', author: 'Jane Austen' },
+      { text: 'Bilim, hayal gücünün gerçeğe dönüşmesidir.', author: 'Nikola Tesla' },
+      { text: 'Aşk, zamanın ötesinde bir bağdır.', author: 'Emily Brontë' },
+      { text: 'Bilim, evrenin dilidir.', author: 'Galileo Galilei' },
+      { text: 'Aşk, ruhun melodisidir.', author: 'William Shakespeare' },
+      { text: 'Bilim, insanlığın ışığıdır.', author: 'Carl Linnaeus' },
+      { text: 'Aşk, hayatın en güzel yanıdır.', author: 'Charles Dickens' },
+      { text: 'Bilim, merakın sonsuz yolculuğudur.', author: 'Richard Feynman' },
+      { text: 'Aşk, kalbin en derin sırrıdır.', author: 'Khalil Gibran' },
+      { text: 'Bilim, insanın kendini keşfetmesidir.', author: 'Socrates' },
+      { text: 'Aşk, ruhun en saf halidir.', author: 'Dante Alighieri' },
+            { text: 'Mutluluk küçük anların büyüklüğündedir.', author: 'Albert Einstein' },
+      { text: 'Aşk, iki ruhun sessiz anlaşmasıdır.', author: 'Platon' },
+      { text: 'Bilim, merakın somut halidir.', author: 'Carl Sagan' },
+      { text: 'Gerçek aşk, zamanla değil, kalple ölçülür.', author: 'Leo Tolstoy' },
+      { text: 'Evrende her şey birbiriyle bağlantılıdır.', author: 'Isaac Newton' },
+      { text: 'Aşk, insan ruhunun en derin keşfidir.', author: 'Rumi' },
+      { text: 'Bilim, bilinmeyeni bilinir kılar.', author: 'Marie Curie' },
+      { text: 'Aşk, hayatın anlamını verir.', author: 'Victor Hugo' },
+      { text: 'Bilim, insanlığın en büyük macerasıdır.', author: 'Stephen Hawking' },
+      { text: 'Aşk, kalbin en saf halidir.', author: 'Jane Austen' },
+      { text: 'Bilim, hayal gücünün gerçeğe dönüşmesidir.', author: 'Nikola Tesla' },
+      { text: 'Aşk, zamanın ötesinde bir bağdır.', author: 'Emily Brontë' },
+      { text: 'Bilim, evrenin dilidir.', author: 'Galileo Galilei' },
+      { text: 'Aşk, ruhun melodisidir.', author: 'William Shakespeare' },
+      { text: 'Bilim, insanlığın ışığıdır.', author: 'Carl Linnaeus' },
+      { text: 'Aşk, hayatın en güzel yanıdır.', author: 'Charles Dickens' },
+      { text: 'Bilim, merakın sonsuz yolculuğudur.', author: 'Richard Feynman' },
+      { text: 'Aşk, kalbin en derin sırrıdır.', author: 'Khalil Gibran' },
+      { text: 'Bilim, insanın kendini keşfetmesidir.', author: 'Socrates' },
+      { text: 'Aşk, ruhun en saf halidir.', author: 'Dante Alighieri' },
+            { text: 'Mutluluk küçük anların büyüklüğündedir.', author: 'Albert Einstein' },
+      { text: 'Aşk, iki ruhun sessiz anlaşmasıdır.', author: 'Platon' },
+      { text: 'Bilim, merakın somut halidir.', author: 'Carl Sagan' },
+      { text: 'Gerçek aşk, zamanla değil, kalple ölçülür.', author: 'Leo Tolstoy' },
+      { text: 'Evrende her şey birbiriyle bağlantılıdır.', author: 'Isaac Newton' },
+      { text: 'Eğer parlamak istiyorsan önce yanman gerekir.', author: 'Rohat şen' },
+
+  ];
+    // -------------------------------------
+
+    function showRandom() {
+      if (quotes.length === 0) return;
+      const next = quotes[Math.floor(Math.random() * quotes.length)];
+      document.getElementById('display').textContent = '“' + next.text + '”';
+      document.getElementById('author').textContent = '— ' + next.author;
+    }
+
+    document.getElementById('newBtn').addEventListener('click', showRandom);
+    window.addEventListener('keydown', (e) => { if (e.code === 'Space') { e.preventDefault(); showRandom(); } });
+
+    // Sayfa açıldığında ilk cümle gösterilsin
+    window.addEventListener('load', showRandom);
+  </script>
+</body>
+</html>
